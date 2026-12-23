@@ -114,14 +114,14 @@ const ornEls=orns.map(o=>{const e=document.createElement('span');e.className='or
 const lightSeq=[...balls.map((el,i)=>({el,y:spots[i][1]})),...ornEls.map((el,i)=>({el,y:orns[i][2]}))].sort((a,b)=>b.y-a.y);
 
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,flakes=[],snowing=false;
-function makeFlake(anyY){const layer=Math.random();const big=layer>.86,mid=!big&&layer>.55;return{x:Math.random()*W,y:anyY?Math.random()*H:-14,r:big?4.5+Math.random()*4.5:mid?2+Math.random()*2.2:.8+Math.random()*1.4,s:big?1.5+Math.random()*1.3:mid?.9+Math.random()*.9:.45+Math.random()*.6,a:big?.95:mid?.8:.5,blur:big?5:mid?1.5:0,sway:18+Math.random()*42,phase:Math.random()*6.28,spin:(Math.random()-.5)*.02,rot:Math.random()*6.28,shape:Math.random()}}
-function resize(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:260},()=>makeFlake(true))}
+function makeFlake(anyY){const layer=Math.random();const big=layer>.86,mid=!big&&layer>.55;return{x:Math.random()*W,y:anyY?Math.random()*H:-14,r:big?5.5+Math.random()*6:mid?2.6+Math.random()*2.8:1+Math.random()*1.8,s:big?2.2+Math.random()*1.8:mid?1.4+Math.random()*1.3:.7+Math.random()*.9,a:big?.95:mid?.8:.5,blur:big?5:mid?1.5:0,sway:18+Math.random()*42,phase:Math.random()*6.28,spin:(Math.random()-.5)*.02,rot:Math.random()*6.28,shape:Math.random()}}
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:560},()=>makeFlake(true))}
 resize();addEventListener('resize',resize);
 function flakePath(f){x.save();x.translate(f.x,f.y);x.rotate(f.rot);x.globalAlpha=f.a;x.shadowColor='rgba(255,255,255,.9)';x.shadowBlur=f.blur;
  if(f.shape>.72&&f.r>2.4){x.strokeStyle='#fff';x.lineWidth=Math.max(1,f.r*.22);x.lineCap='round';for(let i=0;i<6;i++){x.rotate(Math.PI/3);x.beginPath();x.moveTo(0,0);x.lineTo(0,-f.r*1.7);x.moveTo(0,-f.r*1.05);x.lineTo(-f.r*.55,-f.r*1.45);x.moveTo(0,-f.r*1.05);x.lineTo(f.r*.55,-f.r*1.45);x.stroke()}}
  else{const g=x.createRadialGradient(-f.r*.3,-f.r*.3,0,0,0,f.r);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.65,'rgba(255,255,255,.88)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.arc(0,0,f.r,0,6.29);x.fill()}
  x.restore()}
-(function draw(t){x.clearRect(0,0,W,H);if(snowing){const wind=Math.sin(t/2600)*.55+Math.sin(t/900)*.18;flakes.forEach(f=>{f.y+=f.s;f.x+=wind*(f.r/3)+Math.sin(t/1100+f.phase)*f.sway/55;f.rot+=f.spin;if(f.y>H+16)Object.assign(f,makeFlake(false));if(f.x>W+16)f.x=-16;if(f.x<-16)f.x=W+16;flakePath(f)})}requestAnimationFrame(draw)})(0);
+(function draw(t){x.clearRect(0,0,W,H);if(snowing){const wind=Math.sin(t/2200)*1.15+Math.sin(t/750)*.4;flakes.forEach(f=>{f.y+=f.s;f.x+=wind*(f.r/3)+Math.sin(t/1100+f.phase)*f.sway/55;f.rot+=f.spin;if(f.y>H+16)Object.assign(f,makeFlake(false));if(f.x>W+16)f.x=-16;if(f.x<-16)f.x=W+16;flakePath(f)})}requestAnimationFrame(draw)})(0);
 const nameEl=document.getElementById('name'),msg=document.getElementById('msg');
 const preset=new URLSearchParams(location.search).get('name');if(preset)nameEl.value=preset;
 let started=false;
