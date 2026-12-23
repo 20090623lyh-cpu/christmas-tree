@@ -35,6 +35,8 @@ button:active{transform:scale(.96)}
 .ball{position:absolute;width:18px;height:18px;border-radius:50%;z-index:4;opacity:.14;filter:grayscale(.9);transition:opacity .45s,filter .45s,transform .45s}
 .ball.lit{opacity:1;filter:none;animation:twinkle 1.1s ease-in-out infinite alternate}
 @keyframes twinkle{from{filter:brightness(.8)}to{filter:brightness(1.5)}}
+.orn{position:absolute;z-index:6;font-size:26px;opacity:.15;filter:grayscale(.9);transition:opacity .5s,filter .5s,transform .5s;transform:scale(.8)}
+.orn.lit{opacity:1;filter:drop-shadow(0 0 10px rgba(255,215,120,.9));transform:scale(1.12)}
 .gift{position:absolute;bottom:2px;font-size:42px;z-index:5;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 #msg{min-height:36px;margin-top:14px;font-size:22px;line-height:1.5;opacity:0;transition:opacity 1s;text-shadow:0 0 16px rgba(255,215,120,.65)}
@@ -64,8 +66,13 @@ button:active{transform:scale(.96)}
 
 <script>
 const tree=document.getElementById('tree'),colors=['#ff5a5a','#ffd76a','#5ac8fa','#ff7ad9','#7dff8a','#ff9f43'];
-const spots=[[150,105],[118,150],[182,150],[150,180],[92,215],[208,215],[128,245],[176,250],[70,292],[232,292],[112,322],[192,326],[150,350],[88,355],[216,358]];
+const spots=[[62,362],[102,368],[150,360],[198,368],[240,360],[78,330],[122,336],[172,332],[220,334],[92,300],[140,306],[190,302],[228,298],[104,268],[152,274],[200,266],[116,236],[164,240],[206,232],[126,204],[174,208],[138,172],[168,176],[150,140],[128,118],[176,118]];
+spots.sort((a,b)=>b[1]-a[1]);
 const balls=spots.map((s,i)=>{const b=document.createElement('span');b.className='ball';b.style.left=(s[0]-9)+'px';b.style.top=(s[1]-9)+'px';b.style.background='radial-gradient(circle at 35% 30%,#fff,'+colors[i%colors.length]+' 55%)';b.style.boxShadow='0 0 16px '+colors[i%colors.length];b.style.animationDelay=(i*.13)+'s';tree.appendChild(b);return b});
+const orns=[['🍬',84,338],['🔔',206,344],['❄️',150,312],['🧦',104,282],['🍪',196,278],['🎀',150,246],['🦌',118,214],['🍭',188,210],['⛄',140,180],['🎅',166,148],['❄️',150,108]];
+orns.sort((a,b)=>b[2]-a[2]);
+const ornEls=orns.map(o=>{const e=document.createElement('span');e.className='orn';e.textContent=o[0];e.style.left=(o[1]-14)+'px';e.style.top=(o[2]-14)+'px';tree.appendChild(e);return e});
+const lightSeq=[...balls.map((el,i)=>({el,y:spots[i][1]})),...ornEls.map((el,i)=>({el,y:orns[i][2]}))].sort((a,b)=>b.y-a.y);
 
 const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,flakes=[],snowing=false;
 function resize(){W=c.width=innerWidth;H=c.height=innerHeight;flakes=Array.from({length:190},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3.4,s:.5+Math.random()*1.8,drift:Math.random()*2-1,phase:Math.random()*6.28}))}
@@ -80,8 +87,8 @@ function start(){
   const n=nameEl.value.trim()||'朋友';
   document.getElementById('cover').classList.add('hide');
   setTimeout(()=>document.getElementById('stage').classList.add('show'),350);
-  balls.forEach((b,i)=>setTimeout(()=>b.classList.add('lit'),900+i*260));
-  const starAt=900+balls.length*260+500;
+  lightSeq.forEach((o,i)=>setTimeout(()=>o.el.classList.add('lit'),900+i*190));
+  const starAt=900+lightSeq.length*190+500;
   setTimeout(()=>document.getElementById('star').classList.add('lit'),starAt);
   setTimeout(()=>{snowing=true;c.classList.add('on')},starAt+900);
   setTimeout(()=>{msg.textContent=n+'，圣诞快乐！愿你被幸福包围 🎄✨';msg.classList.add('show')},starAt+1300);
