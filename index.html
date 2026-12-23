@@ -82,12 +82,19 @@ button:active{transform:scale(.96)}
 <path d="M160 54 Q148 82 128 104 M160 54 Q172 82 192 104"/>
 </g>
 <!-- snow on branch tips -->
-<g fill="#ffffff" opacity=".92">
-<ellipse cx="66" cy="342" rx="20" ry="6"/><ellipse cx="254" cy="342" rx="20" ry="6"/>
-<ellipse cx="92" cy="264" rx="17" ry="5"/><ellipse cx="228" cy="264" rx="17" ry="5"/>
-<ellipse cx="112" cy="186" rx="14" ry="4.5"/><ellipse cx="208" cy="186" rx="14" ry="4.5"/>
-<ellipse cx="132" cy="106" rx="11" ry="4"/><ellipse cx="188" cy="106" rx="11" ry="4"/>
-<ellipse cx="160" cy="368" rx="26" ry="6"/>
+<defs><linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6ff"/></linearGradient></defs>
+<g fill="url(#snowg)">
+<path d="M38 340 Q66 328 96 338 Q78 348 58 347 Q42 346 38 340Z"/><path d="M224 338 Q254 328 282 340 Q278 346 262 347 Q242 348 224 338Z"/>
+<path d="M104 362 Q130 352 156 360 Q140 370 120 369 Q107 368 104 362Z"/><path d="M166 360 Q192 352 218 362 Q215 368 202 369 Q182 370 166 360Z"/>
+<path d="M62 260 Q90 250 116 258 Q100 267 82 266 Q66 265 62 260Z"/><path d="M206 258 Q232 250 258 260 Q254 265 240 266 Q222 267 206 258Z"/>
+<path d="M120 282 Q144 274 160 281 Q148 289 132 288 Q122 287 120 282Z"/><path d="M162 281 Q178 274 202 282 Q200 287 190 288 Q174 289 162 281Z"/>
+<path d="M88 182 Q112 174 134 181 Q120 189 104 188 Q91 187 88 182Z"/><path d="M188 181 Q210 174 234 182 Q231 187 218 188 Q202 189 188 181Z"/>
+<path d="M138 202 Q152 196 160 201 Q152 207 144 206 Q139 205 138 202Z"/><path d="M162 201 Q170 196 184 202 Q183 205 178 206 Q170 207 162 201Z"/>
+<path d="M114 104 Q132 97 148 103 Q137 109 126 108 Q116 107 114 104Z"/><path d="M174 103 Q190 97 208 104 Q206 107 196 108 Q185 109 174 103Z"/>
+<path d="M132 368 Q160 358 190 368 Q178 377 160 377 Q142 377 132 368Z"/>
+</g>
+<g fill="#ffffff">
+<circle cx="70" cy="336" r="2.2"/><circle cx="128" cy="358" r="2"/><circle cx="248" cy="336" r="2.2"/><circle cx="96" cy="256" r="1.9"/><circle cx="226" cy="256" r="1.9"/><circle cx="118" cy="179" r="1.7"/><circle cx="206" cy="179" r="1.7"/><circle cx="140" cy="101" r="1.5"/><circle cx="184" cy="101" r="1.5"/><circle cx="160" cy="364" r="2.2"/>
 </g>
 </svg><div class="ground"></div>
     <div class="gift" style="left:18px">🎁</div>
