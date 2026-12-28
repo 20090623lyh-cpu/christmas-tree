@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>元旦快乐</title>
+<meta name="description" content="元旦快乐，打开你的专属祝福">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body {
+    font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background: radial-gradient(ellipse at 50% 30%, #a41623 0%, #7f0d18 55%, #59060f 100%);
+    min-height:100vh; color:#fff3d6; overflow:hidden;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #fw { position:fixed; inset:0; pointer-events:none; }
+  .card { position:relative; text-align:center; padding:24px; width:100%; max-width:480px; z-index:2; }
+  .lanterns { font-size:34px; letter-spacing:18px; margin-bottom:6px; animation:sway 2.6s ease-in-out infinite alternate; }
+  @keyframes sway { from{transform:rotate(-2deg)} to{transform:rotate(2deg)} }
+  h1 {
+    font-size:64px; letter-spacing:10px; color:#ffd75e;
+    text-shadow:0 0 18px rgba(255,183,0,.65), 0 4px 0 #8a5a00;
+    margin:10px 0 6px;
+  }
+  .sub { font-size:17px; color:#ffe9b8; letter-spacing:3px; margin-bottom:34px; }
+  input {
+    width:82%; max-width:320px; padding:15px 18px; font-size:19px; text-align:center;
+    border:2px solid #ffd75e; border-radius:999px; outline:none;
+    background:rgba(255,255,255,.12); color:#fff;
+  }
+  input::placeholder { color:rgba(255,233,184,.65); }
+  button {
+    display:block; margin:22px auto 0; padding:15px 52px; font-size:21px; font-weight:700;
+    letter-spacing:4px; color:#7f0d18; background:linear-gradient(180deg,#ffe27a,#ffb800);
+    border:none; border-radius:999px; cursor:pointer;
+    box-shadow:0 6px 22px rgba(255,184,0,.45);
+  }
+  button:active { transform:scale(.96); }
+  #reveal { display:none; }
+  #reveal .big {
+    font-size:52px; font-weight:900; line-height:1.35; color:#ffd75e;
+    text-shadow:0 0 24px rgba(255,183,0,.8), 0 4px 0 #8a5a00;
+    word-break:break-all; animation:pop .45s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes pop { from{transform:scale(.3);opacity:0} to{transform:scale(1);opacity:1} }
+  #reveal .joke { margin-top:22px; font-size:16px; color:#ffe9b8; letter-spacing:2px; }
+  .ghost {
+    background:transparent; color:#ffd75e; border:2px solid #ffd75e;
+    box-shadow:none; font-size:17px; padding:12px 36px;
+  }
+</style>
+</head>
+<body>
+<canvas id="fw"></canvas>
+
+<div class="card" id="cover">
+  <div class="lanterns">🏮🏮🏮</div>
+  <h1>元旦快乐</h1>
+  <div class="sub">新 年 新 气 象 · 万 事 皆 如 意</div>
+  <input id="name" type="text" maxlength="20" placeholder="输入你的名字" autocomplete="off">
+  <button id="open">打开祝福</button>
+</div>
+
+<div class="card" id="reveal">
+  <div class="big" id="msg"></div>
+  <div class="joke">🎆 开个玩笑，别生气，新年快乐！🎆</div>
+  <button id="again" class="ghost">再整一个人</button>
+</div>
+
+<script>
+(function(){
+  var cover=document.getElementById('cover'), reveal=document.getElementById('reveal'),
+      input=document.getElementById('name'), msg=document.getElementById('msg');
+
+  document.getElementById('open').addEventListener('click', function(){
+    var n=input.value.trim();
+    if(!n){ input.focus(); input.placeholder='先输入名字哦'; return; }
+    msg.textContent=n+'，我操你妈！';
+    cover.style.display='none';
+    reveal.style.display='block';
+    burst(6);
+  });
+  document.getElementById('again').addEventListener('click', function(){
+    reveal.style.display='none';
+    cover.style.display='block';
+    input.value=''; input.focus();
+  });
+  input.addEventListener('keydown', function(e){
+    if(e.key==='Enter') document.getElementById('open').click();
+  });
+
+  var cv=document.getElementById('fw'), ctx=cv.getContext('2d'), parts=[];
+  function resize(){ cv.width=innerWidth; cv.height=innerHeight; }
+  resize(); addEventListener('resize', resize);
+  var colors=['#ffd75e','#ff5e5e','#fff3d6','#7CFC98','#6ecbff','#ff9ff3'];
+  function burst(times){
+    for(var t=0;t<times;t++){
+      (function(delay){
+        setTimeout(function(){
+          var x=Math.random()*cv.width, y=cv.height*(0.15+Math.random()*0.4),
+              c=colors[Math.floor(Math.random()*colors.length)];
+          for(var i=0;i<70;i++){
+            var a=Math.random()*Math.PI*2, s=1.5+Math.random()*4.5;
+            parts.push({x:x,y:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:60+Math.random()*40,c:c});
+          }
+        }, delay);
+      })(t*260);
+    }
+  }
+  function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){ return p.life>0; });
+    parts.forEach(function(p){
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.045; p.life--;
+      ctx.globalAlpha=Math.max(p.life/80,0);
+      ctx.fillStyle=p.c;
+      ctx.beginPath(); ctx.arc(p.x,p.y,2.4,0,Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(tick);
+  }
+  tick();
+  burst(3);
+})();
+</script>
+</body>
+</html>
