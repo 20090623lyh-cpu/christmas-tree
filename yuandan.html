@@ -60,6 +60,8 @@
     filter:drop-shadow(0 0 26px rgba(255,120,180,.65));
     animation:pop .5s cubic-bezier(.2,1.7,.4,1),shine 2.2s linear infinite}
   @keyframes pop{from{transform:scale(.2) rotate(-4deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+  .jump{animation:jump .6s cubic-bezier(.2,1.7,.4,1),shine 2.2s linear infinite !important}
+  @keyframes jump{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-70px) scale(1.12) rotate(-2deg)}60%{transform:translateY(0) scale(.96)}80%{transform:translateY(-24px) scale(1.05)}100%{transform:translateY(0) scale(1)}}
   @keyframes shine{from{background-position:0% 0}to{background-position:300% 0}}
   .shake{animation:shake .45s ease-in-out}
   @keyframes shake{0%,100%{transform:translate(0,0)}20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-5px,-3px)}80%{transform:translate(5px,3px)}}
@@ -104,7 +106,11 @@
     burst(9);rain();
   });
   document.getElementById('again').addEventListener('click',function(){
-    reveal.style.display='none';cover.style.display='block';
+    msg.textContent='我叫江志远，是个大傻逼！';
+    msg.style.transform='';
+    msg.classList.remove('jump');void msg.offsetWidth;
+    msg.classList.add('jump');
+    burst(6);rain();
   });
   document.getElementById('more').addEventListener('click',function(){burst(6);rain();});
   var clicks=0,counter=document.getElementById('counter');
