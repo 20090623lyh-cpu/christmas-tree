@@ -53,7 +53,7 @@
   button:active{transform:scale(.95)}
   @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
   .ghost{background:transparent;color:#ffd75e;border:2px solid #ffd75e;box-shadow:none;font-size:17px;padding:12px 38px;animation:none}
-  #reveal{display:none}
+  #reveal{display:block}
   #msg{font-size:60px;font-weight:900;line-height:1.45;word-break:break-all;
     background:linear-gradient(90deg,#ffd75e,#ff5e8a,#6ecbff,#7cfc98,#ffd75e);
     background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
@@ -79,7 +79,7 @@
 <canvas id="fw"></canvas>
 <div class="city"></div>
 
-<div class="card" id="cover">
+<div class="card" id="cover" style="display:none">
   <div class="kicker">✦ 专 属 祝 福 ✦</div>
   <h1>元旦快乐</h1>
   <div class="name">江 志 远</div>
@@ -90,6 +90,7 @@
 <div class="card" id="reveal">
   <div id="msg">江志远，我操你妈！</div>
   <div class="joke">🎆 开个玩笑，别生气，新年快乐！🎆</div>
+  <div class="joke" id="counter">点大字或屏幕任意地方，一直点一直炸 💥</div>
   <button id="more">再放一炮烟花</button>
   <button id="again" class="ghost">再来一次</button>
 </div>
@@ -107,8 +108,14 @@
     reveal.style.display='none';cover.style.display='block';
   });
   document.getElementById('more').addEventListener('click',function(){burst(6);rain();});
+  var clicks=0,counter=document.getElementById('counter');
   document.addEventListener('click',function(e){
-    if(e.target.tagName!=='BUTTON') burstAt(e.clientX,e.clientY);
+    if(e.target.tagName==='BUTTON') return;
+    clicks++;
+    burstAt(e.clientX,e.clientY);
+    if(clicks%3===0) rain();
+    counter.textContent='已轰炸 '+clicks+' 次，继续点，别停 💥';
+    msg.style.transform='scale('+(1+Math.min(clicks,20)*0.012)+')';
   });
 
   var cv=document.getElementById('fw'),ctx=cv.getContext('2d'),parts=[],conf=[];
@@ -153,7 +160,7 @@
     ctx.globalAlpha=1;
     requestAnimationFrame(tick);
   }
-  tick();burst(4);
+  tick();burst(9);rain();
   setInterval(function(){burst(1)},2400);
 })();
 </script>
