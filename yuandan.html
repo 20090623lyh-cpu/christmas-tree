@@ -69,7 +69,7 @@
       msg=document.getElementById('msg'),input=document.getElementById('name'),who='';
   function show(){
     who=(input.value||'').trim()||'朋友';
-    msg.textContent=who+'，我是大傻逼！';
+    msg.textContent=who+'是大傻逼！';
     cover.style.display='none';reveal.style.display='flex';
     document.body.classList.remove('shake');void document.body.offsetWidth;
     document.body.classList.add('shake');
@@ -78,7 +78,7 @@
   document.getElementById('open').addEventListener('click',show);
   input.addEventListener('keydown',function(e){if(e.key==='Enter')show();});
   document.getElementById('again').addEventListener('click',function(){
-    msg.textContent=who+'，我是大傻逼！';
+    msg.textContent=who+'是大傻逼！';
     msg.style.transform='';
     msg.classList.remove('jump');void msg.offsetWidth;
     msg.classList.add('jump');
