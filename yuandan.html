@@ -101,6 +101,13 @@
   }
   function show(){
     who=(input.value||'').trim()||'朋友';
+    if(who.replace(/\s/g,'')==='林毅豪'){
+      input.value='';input.placeholder='这个名字不行，换一个';
+      input.style.borderColor='#ff2e88';
+      document.body.classList.remove('shake');void document.body.offsetWidth;
+      document.body.classList.add('shake');
+      return;
+    }
     msg.textContent=who+'是大傻逼！';
     cover.style.display='none';reveal.style.display='flex';
     document.body.classList.remove('shake');void document.body.offsetWidth;
