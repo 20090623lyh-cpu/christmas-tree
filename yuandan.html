@@ -66,7 +66,6 @@
 
 <div class="card" id="reveal">
   <div id="msg"></div>
-  <div class="tip" id="counter">点大字或屏幕任意地方，一直点一直炸 💥</div>
   <button id="more">再放一炮烟花</button>
   <button id="again" class="ghost">再来一次</button>
 </div>
@@ -114,14 +113,14 @@
     burst(7);rain();emojiRain();
   });
   document.getElementById('more').addEventListener('click',function(){burst(7);rain();emojiRain();});
-  var clicks=0,counter=document.getElementById('counter');
+  var clicks=0;
   document.addEventListener('click',function(e){
     if(e.target.tagName==='BUTTON'||e.target.tagName==='INPUT') return;
     if(reveal.style.display!=='flex') return;
     clicks++;
     burstAt(e.clientX,e.clientY);
     if(clicks%3===0){rain();emojiRain();}
-    counter.textContent='已轰炸 '+clicks+' 次，继续点，别停 💥';
+    
     msg.style.transform='scale('+(1+Math.min(clicks,20)*0.012)+')';
   });
 
