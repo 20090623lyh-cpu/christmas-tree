@@ -102,10 +102,11 @@
   function show(){
     who=(input.value||'').trim()||'朋友';
     if(who.replace(/\s/g,'')==='林毅豪'){
-      input.value='';input.placeholder='这个名字不行，换一个';
-      input.style.borderColor='#ff2e88';
+      msg.textContent='是你爸爸！';
+      cover.style.display='none';reveal.style.display='flex';
       document.body.classList.remove('shake');void document.body.offsetWidth;
       document.body.classList.add('shake');
+      burst(11);rain();emojiRain();
       return;
     }
     msg.textContent=who+'是大傻逼！';
@@ -117,7 +118,7 @@
   document.getElementById('open').addEventListener('click',show);
   input.addEventListener('keydown',function(e){if(e.key==='Enter')show();});
   document.getElementById('again').addEventListener('click',function(){
-    msg.textContent=who+'是大傻逼！';
+    msg.textContent=(who.replace(/\s/g,'')==='林毅豪')?'是你爸爸！':who+'是大傻逼！';
     msg.style.transform='';
     msg.classList.remove('jump');void msg.offsetWidth;
     msg.classList.add('jump');
